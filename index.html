@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超级市场 · 练习 — Supercentre Quiz 存现句 (18 Soal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EFF6FF;
+      color: #0F172A;
+    }
+    .zh {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .supercentre-curb {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFC220,
+        #FFC220 14px,
+        #004F9A 14px,
+        #004F9A 28px
+      );
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-[#FFC220] selection:text-[#0F172A]">
+
+  <!-- Top Walmart Supercentre Header -->
+  <header class="sticky top-0 z-30 shadow-md">
+    <div class="bg-[#0071CE] text-white">
+      <div class="max-w-3xl mx-auto px-4 py-3.5 sm:py-4">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Store Brand & Title -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#004F9A] border-2 border-[#FFC220] flex items-center justify-center shrink-0 shadow-inner">
+              <!-- Walmart-inspired Yellow Spark SVG -->
+              <svg class="w-6 h-6 text-[#FFC220]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" />
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" transform="rotate(60 18 18)" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" transform="rotate(60 18 18)" />
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" transform="rotate(120 18 18)" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" transform="rotate(120 18 18)" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="zh text-lg sm:text-xl font-black tracking-tight text-white">超级市场 · 练习</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-[#FFC220] tracking-tight truncate">
+                Supercentre Quiz — Mencari Kebutuhanku?! (存现句)
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Controls: 存现句练习 Badge + Pinyin Toggle -->
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#004F9A] border-2 border-[#FFC220] text-xs font-extrabold tracking-wide text-white shadow-sm">
+              <svg class="w-3.5 h-3.5 text-[#FFC220] shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" />
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" transform="rotate(60 18 18)" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" transform="rotate(60 18 18)" />
+                <rect x="16" y="2" width="4" height="9" rx="2" fill="currentColor" transform="rotate(120 18 18)" />
+                <rect x="16" y="25" width="4" height="9" rx="2" fill="currentColor" transform="rotate(120 18 18)" />
+              </svg>
+              <span class="zh">存现句练习 • 18 SOAL</span>
+            </span>
+            <button
+              id="pinyinToggleBtn"
+              type="button"
+              onclick="togglePinyin()"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all bg-[#FFC220] text-[#0F172A] hover:bg-[#FFD147] shadow-sm active:scale-95"
+              aria-pressed="true"
+            >
+              <span id="pinyinDot" class="w-2 h-2 rounded-full bg-[#0071CE]"></span>
+              <span id="pinyinLabel">Pinyin: ON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yellow Supermarket Curb / Crosswalk Divider -->
+    <div class="h-2 w-full supercentre-curb"></div>
+
+    <!-- Aisle Sign Navigation Tabs (5 Tabs) -->
+    <div class="bg-white/95 backdrop-blur-md border-b border-blue-200">
+      <div class="max-w-3xl mx-auto px-4 py-2.5">
+        <div class="flex items-center justify-between sm:hidden mb-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#004F9A] border border-[#FFC220] text-[10px] font-extrabold tracking-wide text-white">
+            <span class="text-[#FFC220]">✦</span>
+            <span class="zh">存现句练习 • 18 SOAL</span>
+          </span>
+          <span class="text-[11px] font-medium text-slate-500">Satu kesempatan per soal</span>
+        </div>
+
+        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Kategori Lorong Latihan">
+          <button
+            type="button"
+            data-tab="all"
+            onclick="switchTab('all')"
+            class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-[#0071CE] text-white shadow-sm border border-[#005AA3]"
+          >
+            全部练习 (18)
+          </button>
+          <button
+            type="button"
+            data-tab="warmup"
+            onclick="switchTab('warmup')"
+            class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-50 text-[#0071CE] hover:bg-blue-100 border border-blue-200"
+          >
+            热身 · Rumus
+          </button>
+          <button
+            type="button"
+            data-tab="partA"
+            onclick="switchTab('partA')"
+            class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-50 text-[#0071CE] hover:bg-blue-100 border border-blue-200"
+          >
+            A · Susun &amp; Pola (6)
+          </button>
+          <button
+            type="button"
+            data-tab="partB"
+            onclick="switchTab('partB')"
+            class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-50 text-[#0071CE] hover:bg-blue-100 border border-blue-200"
+          >
+            B · Negatif &amp; Partikel (6)
+          </button>
+          <button
+            type="button"
+            data-tab="partC"
+            onclick="switchTab('partC')"
+            class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-50 text-[#0071CE] hover:bg-blue-100 border border-blue-200"
+          >
+            C · Koreksi &amp; Tanya (6)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-3xl mx-auto px-4 pt-5">
+    <!-- Completion Receipt Banner (Shown when all 18 answered) -->
+    <div id="completionBanner" class="hidden mb-5 rounded-2xl bg-white border-2 border-[#0071CE] p-4 sm:p-5 shadow-lg animate-fadeIn">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFC220]/30 text-[#0F172A] text-xs font-extrabold mb-1">
+            <span>🧾</span>
+            <span>STRUK BELANJA KUIS · 挑战完成</span>
+          </div>
+          <h2 id="completionTitle" class="text-lg sm:text-xl font-black text-[#0071CE]">
+            Skor Akhir Kamu: 18 / 18
+          </h2>
+          <p id="completionMessage" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Luar biasa! Kamu sudah menguasai pola 存现句 bersama 莲雾 dan 牛油果.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="resetQuiz()"
+          class="self-start sm:self-center px-5 py-2.5 rounded-full bg-[#0071CE] text-white font-bold text-xs sm:text-sm hover:bg-[#005AA3] active:scale-95 transition-all shrink-0 shadow-sm"
+        >
+          Main Lagi
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Quiz & Warmup Container -->
+    <div id="quizContainer" class="space-y-4"></div>
+  </main>
+
+  <!-- Sticky Checkout Counter Footer -->
+  <div class="fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-2 bg-gradient-to-t from-[#EFF6FF] via-[#EFF6FF]/95 to-transparent pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto bg-white rounded-full px-4 sm:px-6 py-2.5 shadow-xl shadow-blue-900/15 flex items-center justify-between gap-3 sm:gap-5 border-2 border-[#0071CE]">
+      <!-- Score Label -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FFC220] ring-2 ring-[#0071CE]"></span>
+        <span class="text-xs sm:text-sm font-semibold text-slate-600">Skor</span>
+        <span id="scoreText" class="text-sm sm:text-base font-black tracking-tight text-[#0071CE]">0 / 18</span>
+      </div>
+
+      <!-- Yellow Spark Progress Bar on Light Blue Track -->
+      <div class="flex-1 h-3 bg-blue-100 rounded-full overflow-hidden border border-blue-200 p-0.5">
+        <div
+          id="progressBar"
+          class="h-full bg-[#FFC220] rounded-full transition-all duration-300 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <!-- Capsule Reset Button -->
+      <button
+        type="button"
+        onclick="resetQuiz()"
+        class="px-4 sm:px-5 py-1.5 rounded-full bg-[#0071CE] hover:bg-[#005AA3] text-white text-xs sm:text-sm font-extrabold border-b-2 border-[#FFC220] active:scale-95 transition-all shrink-0 shadow-sm"
+      >
+        Ulangi
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA 18 SOAL (6 SOAL PER TIPE SOAL)
+    // ==========================================
+    const questions = [
+      // Bagian A · Susun & Pola Dasar (Soal 1–6)
+      {
+        id: 1,
+        section: "partA",
+        sectionTitle: "A · Susun & Pola Dasar (6 Soal)",
+        prompt: "Susun kata acak berikut menjadi kalimat 存现句 yang benar:",
+        promptZh: "冰着 / 冰箱里 / 几瓶可乐",
+        promptPinyin: "bīngzhe / bīngxiāng lǐ / jǐ píng kělè",
+        options: [
+          { zh: "冰箱里冰着几瓶可乐。", py: "Bīngxiāng lǐ bīngzhe jǐ píng kělè." },
+          { zh: "几瓶可乐冰着冰箱里。", py: "Jǐ píng kělè bīngzhe bīngxiāng lǐ." },
+          { zh: "冰箱里几瓶可乐冰着。", py: "Bīngxiāng lǐ jǐ píng kělè bīngzhe." }
+        ],
+        correct: 0,
+        explanation: "Pola 存现句 selalu dimulai dari Tempat (冰箱里) + Predikat (冰着) + Benda (几瓶可乐)."
+      },
+      {
+        id: 2,
+        section: "partA",
+        prompt: "Susun kata acak berikut menjadi kalimat 存现句 yang tepat sesuai adegan roti di lantai:",
+        promptZh: "几包面包 / 地上 / 放着",
+        promptPinyin: "jǐ bāo miànbāo / dìshang / fàngzhe",
+        options: [
+          { zh: "地上放着几包面包。", py: "Dìshang fàngzhe jǐ bāo miànbāo." },
+          { zh: "几包面包放着地上。", py: "Jǐ bāo miànbāo fàngzhe dìshang." },
+          { zh: "地上几包面包放着。", py: "Dìshang jǐ bāo miànbāo fàngzhe." }
+        ],
+        correct: 0,
+        explanation: "Saat 牛油果 menunjuk roti di lantai lorong Bakery, lokasi (地上) disebut lebih dulu sebelum predikat (放着) dan benda (几包面包)."
+      },
+      {
+        id: 3,
+        section: "partA",
+        prompt: 'Terjemahkan ke dalam pola 存现句: "Di atas rak terpajang beberapa pasang sepatu."',
+        promptZh: "",
+        promptPinyin: "",
+        options: [
+          { zh: "货架上摆着几双鞋。", py: "Huòjià shang bǎizhe jǐ shuāng xié." },
+          { zh: "几双鞋摆着在货架上。", py: "Jǐ shuāng xié bǎizhe zài huòjià shang." },
+          { zh: "在货架上摆着几双鞋。", py: "Zài huòjià shang bǎizhe jǐ shuāng xié." }
+        ],
+        correct: 0,
+        explanation: "Lokasi (货架上) wajib ditaruh paling depan tanpa kata depan 在, diikuti 摆着 dan bendanya (几双鞋)."
+      },
+      {
+        id: 4,
+        section: "partA",
+        prompt: "Lengkapi kalimat berikut sesuai adegan kulkas berembun es yang dibuka 莲雾:",
+        promptZh: "冰箱里（ ___ ）一把伞。",
+        promptPinyin: "Bīngxiāng lǐ ( ___ ) yì bǎ sǎn.",
+        options: [
+          { zh: "冰着", py: "bīngzhe" },
+          { zh: "在冰", py: "zài bīng" },
+          { zh: "冰", py: "bīng" }
+        ],
+        correct: 0,
+        explanation: "Untuk menyatakan keadaan benda yang sedang berada di dalam kulkas secara menetap, kata kerja 冰 wajib diikuti partikel 着 (冰着)."
+      },
+      {
+        id: 5,
+        section: "partA",
+        prompt: "Susun kata acak berikut sesuai adegan ponsel yang membeku di dalam freezer:",
+        promptZh: "一部手机 / 放着 / 冰柜里",
+        promptPinyin: "yí bù shǒujī / fàngzhe / bīngguì lǐ",
+        options: [
+          { zh: "冰柜里放着一部手机。", py: "Bīngguì lǐ fàngzhe yí bù shǒujī." },
+          { zh: "一部手机放着冰柜里。", py: "Yí bù shǒujī fàngzhe bīngguì lǐ." },
+          { zh: "冰柜里一部手机放着。", py: "Bīngguì lǐ yí bù shǒujī fàngzhe." }
+        ],
+        correct: 0,
+        explanation: "Susunan 存现句 memakai Tempat (冰柜里) + Predikat (放着) + Objek tak tentu (一部手机)."
+      },
+      {
+        id: 6,
+        section: "partA",
+        prompt: "Lengkapi kalimat berikut sesuai adegan kucing tidur di atas meja kasir:",
+        promptZh: "收银台上（ ___ ）一只猫。",
+        promptPinyin: "Shōuyíntái shang ( ___ ) yì zhī māo.",
+        options: [
+          { zh: "躺着", py: "tǎngzhe" },
+          { zh: "在躺", py: "zài tǎng" },
+          { zh: "躺", py: "tǎng" }
+        ],
+        correct: 0,
+        explanation: "Kata kerja 躺 (berbaring) diikuti partikel 着 (躺着) untuk menggambarkan postur kucing yang sedang terbaring di atas meja kasir."
+      },
+
+      // Bagian B · Bentuk Negatif & Partikel 着 vs 了 (Soal 7–12)
+      {
+        id: 7,
+        section: "partB",
+        sectionTitle: "B · Negatif & Partikel (6 Soal)",
+        prompt: 'Pilih bentuk negatif 存现句 yang tepat untuk "Di atas rak tidak terpajang roti":',
+        promptZh: "",
+        promptPinyin: "",
+        options: [
+          { zh: "货架上没有摆面包。", py: "Huòjià shang méiyǒu bǎi miànbāo." },
+          { zh: "货架上没有摆着面包。", py: "Huòjià shang méiyǒu bǎizhe miànbāo." },
+          { zh: "货架上不摆面包。", py: "Huòjià shang bù bǎi miànbāo." }
+        ],
+        correct: 0,
+        explanation: "Sesuai dialog 莲雾 di Halaman 4: setelah 没有 (méiyǒu), partikel 着 harus dihilangkan sehingga menjadi 货架上没有摆面包。"
+      },
+      {
+        id: 8,
+        section: "partB",
+        prompt: 'Pilih bentuk negatif 存现句 yang tepat untuk "Di dalam kulkas tidak ditaruh cola":',
+        promptZh: "",
+        promptPinyin: "",
+        options: [
+          { zh: "冰箱里没放可乐。", py: "Bīngxiāng lǐ méi fàng kělè." },
+          { zh: "冰箱里没放着可乐。", py: "Bīngxiāng lǐ méi fàngzhe kělè." },
+          { zh: "冰箱里不放可乐。", py: "Bīngxiāng lǐ bú fàng kělè." }
+        ],
+        correct: 0,
+        explanation: "Seperti ucapan 莲雾 saat membuka kulkas di Halaman 5: 冰箱里没放可乐 — negasi keberadaan memakai 没/没有 tanpa 着."
+      },
+      {
+        id: 9,
+        section: "partB",
+        prompt: "Lengkapi kalimat berikut untuk menyatakan keadaan payung yang sedang didinginkan:",
+        promptZh: "奇怪！冰箱里没放可乐，反而冰（ ___ ）一把伞！",
+        promptPinyin: "Qíguài! Bīngxiāng lǐ méi fàng kělè, fǎn'ér bīng ( ___ ) yì bǎ sǎn!",
+        options: [
+          { zh: "着", py: "zhe" },
+          { zh: "了", py: "le" },
+          { zh: "在", py: "zài" }
+        ],
+        correct: 0,
+        explanation: "Klausa kedua setelah 反而 bersifat positif dan menyatakan keadaan statis payung di dalam kulkas, sehingga memakai 着 (冰着)."
+      },
+      {
+        id: 10,
+        section: "partB",
+        prompt: "Lengkapi kalimat berikut untuk menyatakan kemunculan baru secara tiba-tiba:",
+        promptZh: "超市里突然跑来（ ___ ）一只猫。",
+        promptPinyin: "Chāoshì lǐ tūrán pǎolái ( ___ ) yì zhī māo.",
+        options: [
+          { zh: "了", py: "le" },
+          { zh: "着", py: "zhe" },
+          { zh: "没", py: "méi" }
+        ],
+        correct: 0,
+        explanation: "Untuk menyatakan muncul atau datangnya sesuatu secara tiba-tiba (跑来了一只猫), gunakan partikel 了 (le)."
+      },
+      {
+        id: 11,
+        section: "partB",
+        prompt: "Lengkapi kalimat berikut untuk menyatakan posisi benda yang diam menetap di freezer:",
+        promptZh: "冰柜里放（ ___ ）一部手机，已经冻成冰块了！",
+        promptPinyin: "Bīngguì lǐ fàng ( ___ ) yí bù shǒujī, yǐjīng dòngchéng bīngkuài le!",
+        options: [
+          { zh: "着", py: "zhe" },
+          { zh: "了", py: "le" },
+          { zh: "在", py: "zài" }
+        ],
+        correct: 0,
+        explanation: "Ponsel berada diam menetap di dalam freezer, sehingga kata kerja 放 diikuti partikel status 着 (放着)."
+      },
+      {
+        id: 12,
+        section: "partB",
+        prompt: "Kalimat manakah yang menyatakan perubahan atau kemunculan baru (bukan keadaan diam menetap)?",
+        promptZh: "",
+        promptPinyin: "",
+        options: [
+          { zh: "店里来了一位客人。", py: "Diàn lǐ lái le yí wèi kèrén." },
+          { zh: "店里躺着一只猫。", py: "Diàn lǐ tǎngzhe yì zhī māo." },
+          { zh: "货架上摆着几双鞋。", py: "Huòjià shang bǎizhe jǐ shuāng xié." }
+        ],
+        correct: 0,
+        explanation: "Sesuai materi Halaman 8: 店里来了一位客人 memakai partikel 了 untuk menyatakan kemunculan baru di dalam toko."
+      },
+
+      // Bagian C · Koreksi Kesalahan & Kalimat Tanya (Soal 13–18)
+      {
+        id: 13,
+        section: "partC",
+        sectionTitle: "C · Koreksi & Tanya (6 Soal)",
+        prompt: "Perbaiki kalimat yang salah secara tata bahasa berikut:",
+        promptZh: "✗ 一把伞冰着在冰箱里。",
+        promptPinyin: "✗ Yì bǎ sǎn bīngzhe zài bīngxiāng lǐ.",
+        options: [
+          { zh: "冰箱里冰着一把伞。", py: "Bīngxiāng lǐ bīngzhe yì bǎ sǎn." },
+          { zh: "在冰箱里冰着一把伞。", py: "Zài bīngxiāng lǐ bīngzhe yì bǎ sǎn." },
+          { zh: "一把伞在冰箱里冰着。", py: "Yì bǎ sǎn zài bīngxiāng lǐ bīngzhe." }
+        ],
+        correct: 0,
+        explanation: "Pindahkan kata tempat (冰箱里) ke posisi paling depan sebagai subjek dan hapus preposisi 在."
+      },
+      {
+        id: 14,
+        section: "partC",
+        prompt: 'Perbaiki kesalahan posisi "在" pada ucapan 牛油果 berikut menjadi pola 存现句 yang benar:',
+        promptZh: "✗ 手机在冰柜里放着！",
+        promptPinyin: "✗ Shǒujī zài bīngguì lǐ fàngzhe!",
+        options: [
+          { zh: "冰柜里放着一部手机！", py: "Bīngguì lǐ fàngzhe yí bù shǒujī!" },
+          { zh: "在冰柜里放着手机！", py: "Zài bīngguì lǐ fàngzhe shǒujī!" },
+          { zh: "手机放着在冰柜里！", py: "Shǒujī fàngzhe zài bīngguì lǐ!" }
+        ],
+        correct: 0,
+        explanation: "莲雾 mengoreksi kesalahan 牛油果 di Halaman 8: tempat (冰柜里) maju ke paling depan tanpa 在, diikuti 放着 dan objek tak tentu (一部手机)."
+      },
+      {
+        id: 15,
+        section: "partC",
+        prompt: "Perbaiki urutan kata berikut agar sesuai dengan pola 存现句:",
+        promptZh: "✗ 几包面包放着在地上。",
+        promptPinyin: "✗ Jǐ bāo miànbāo fàngzhe zài dìshang.",
+        options: [
+          { zh: "地上放着几包面包。", py: "Dìshang fàngzhe jǐ bāo miànbāo." },
+          { zh: "在地上放着几包面包。", py: "Zài dìshang fàngzhe jǐ bāo miànbāo." },
+          { zh: "地上在放着几包面包。", py: "Dìshang zài fàngzhe jǐ bāo miànbāo." }
+        ],
+        correct: 0,
+        explanation: "Dalam pola 存现句, tempat (地上) diletakkan di awal kalimat tanpa 在, diikuti 放着 dan bendanya (几包面包)."
+      },
+      {
+        id: 16,
+        section: "partC",
+        prompt: "Ubah kalimat berikut menjadi pertanyaan Ya/Tidak (+吗):",
+        promptZh: "收银台上躺着一只猫。",
+        promptPinyin: "Shōuyíntái shang tǎngzhe yì zhī māo.",
+        options: [
+          { zh: "收银台上躺着一只猫吗？", py: "Shōuyíntái shang tǎngzhe yì zhī māo ma?" },
+          { zh: "吗收银台上躺着一只猫？", py: "Ma shōuyíntái shang tǎngzhe yì zhī māo?" },
+          { zh: "收银台上躺着什么吗？", py: "Shōuyíntái shang tǎngzhe shénme ma?" }
+        ],
+        correct: 0,
+        explanation: "Sesuai Scanner Meja Kasir di Halaman 6, cukup tempelkan partikel tanya 吗 (ma) di paling belakang kalimat."
+      },
+      {
+        id: 17,
+        section: "partC",
+        prompt: "Ubah kalimat berikut untuk menanyakan benda apa yang terbaring di atas meja kasir:",
+        promptZh: "收银台上躺着一只猫。",
+        promptPinyin: "Shōuyíntái shang tǎngzhe yì zhī māo.",
+        options: [
+          { zh: "收银台上躺着什么？", py: "Shōuyíntái shang tǎngzhe shénme?" },
+          { zh: "什么收银台上躺着？", py: "Shénme shōuyíntái shang tǎngzhe?" },
+          { zh: "收银台上躺着哪里？", py: "Shōuyíntái shang tǎngzhe nǎlǐ?" }
+        ],
+        correct: 0,
+        explanation: "Ganti bagian benda (一只猫) dengan kata tanya 什么 (shénme), sementara posisi tempat (收银台上) tetap di depan."
+      },
+      {
+        id: 18,
+        section: "partC",
+        prompt: "Ubah kalimat berikut untuk menanyakan benda apa yang terpajang di atas rak:",
+        promptZh: "货架上摆着几双鞋。",
+        promptPinyin: "Huòjià shang bǎizhe jǐ shuāng xié.",
+        options: [
+          { zh: "货架上摆着什么？", py: "Huòjià shang bǎizhe shénme?" },
+          { zh: "货架上摆着哪里？", py: "Huòjià shang bǎizhe nǎlǐ?" },
+          { zh: "什么摆着在货架上？", py: "Shénme bǎizhe zài huòjià shang?" }
+        ],
+        correct: 0,
+        explanation: "Untuk menanyakan benda yang berada di atas rak (货架上), ganti objeknya dengan 什么 di akhir kalimat."
+      }
+    ];
+
+    // ==========================================
+    // STATE APLIKASI
+    // ==========================================
+    let currentTab = "all";
+    let showPinyin = true;
+    let userAnswers = {};
+    let shuffledOptionsMap = {};
+
+    // ==========================================
+    // ACAK URUTAN OPSI JAWABAN
+    // ==========================================
+    function initShuffledOptions() {
+      shuffledOptionsMap = {};
+      questions.forEach((q) => {
+        const indexed = q.options.map((opt, idx) => ({
+          ...opt,
+          originalIndex: idx
+        }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+        shuffledOptionsMap[q.id] = indexed;
+      });
+    }
+
+    // ==========================================
+    // RENDER 4 KARTU PANDUAN (TAB 热身 · Rumus)
+    // ==========================================
+    function renderWarmupHTML() {
+      return `
+        <section class="space-y-4 animate-fadeIn">
+          <div class="rounded-2xl bg-[#0071CE] text-white p-4 sm:p-5 shadow-md border-b-4 border-[#FFC220] flex items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-[#FFC220] text-[#0F172A] text-[11px] font-black uppercase tracking-wider mb-1">
+                热身复习 · Panduan Lorong
+              </span>
+              <h2 class="text-lg sm:text-xl font-black zh">
+                4 Aturan Utama 存现句 (Cúnxiànjù)
+              </h2>
+            </div>
+            <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold border border-white/30">
+              Komik 莲雾 &amp; 牛油果
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Card 1: Rumus Dasar -->
+            <div class="rounded-2xl bg-white border-2 border-[#0071CE] overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-[#FFC220] px-4 py-2 flex items-center justify-between border-b-2 border-[#0071CE]">
+                <span class="text-xs font-black text-[#0F172A] uppercase tracking-wide">1. Rumus Dasar (+)</span>
+                <span class="text-xs font-extrabold text-[#0071CE]">Hal. 3 &amp; 7</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                <p class="text-sm font-extrabold text-[#0071CE] zh bg-blue-50 p-2.5 rounded-xl border border-blue-200">
+                  [Tempat] + [V + 着 / 了] + [Benda]
+                </p>
+                <p class="text-xs text-slate-600">
+                  Lokasi <strong>wajib</strong> ditaruh paling depan tanpa <strong>在</strong> di tengah, berkebalikan dengan susunan Bahasa Indonesia.
+                </p>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                  <p class="zh font-bold text-slate-900">✓ 地上放着几包面包。</p>
+                  <p class="pinyin-text text-[#0071CE] italic ${showPinyin ? "" : "hidden"}">Dìshang fàngzhe jǐ bāo miànbāo.</p>
+                  <p class="text-slate-500 mt-0.5">Di atas lantai tergeletak beberapa bungkus roti.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Bentuk Negatif -->
+            <div class="rounded-2xl bg-white border-2 border-[#0071CE] overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-[#FFC220] px-4 py-2 flex items-center justify-between border-b-2 border-[#0071CE]">
+                <span class="text-xs font-black text-[#0F172A] uppercase tracking-wide">2. Bentuk Negatif (–)</span>
+                <span class="text-xs font-extrabold text-[#0071CE]">Hal. 4 &amp; 5</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                <p class="text-sm font-extrabold text-[#0071CE] zh bg-blue-50 p-2.5 rounded-xl border border-blue-200">
+                  [Tempat] + 没有/没 + [V (tanpa 着)] + [Benda]
+                </p>
+                <p class="text-xs text-slate-600">
+                  Gunakan <strong>没有 / 没</strong> (jangan pakai 不) dan <strong>hapus partikel 着</strong> setelah kata kerja.
+                </p>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                  <p class="zh font-bold text-slate-900">✓ 货架上没有摆面包。</p>
+                  <p class="pinyin-text text-[#0071CE] italic ${showPinyin ? "" : "hidden"}">Huòjià shang méiyǒu bǎi miànbāo.</p>
+                  <p class="text-slate-500 mt-0.5">Di atas rak tidak terpajang roti.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Perbedaan 着 vs 了 -->
+            <div class="rounded-2xl bg-white border-2 border-[#0071CE] overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-[#FFC220] px-4 py-2 flex items-center justify-between border-b-2 border-[#0071CE]">
+                <span class="text-xs font-black text-[#0F172A] uppercase tracking-wide">3. Partikel 着 vs 了</span>
+                <span class="text-xs font-extrabold text-[#0071CE]">Hal. 8</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <span class="font-extrabold text-emerald-800">着 (zhe) — Statis / Menetap:</span>
+                    <p class="zh font-bold text-slate-900 mt-0.5">冰柜里放着一部手机。</p>
+                    <p class="pinyin-text text-[#0071CE] italic ${showPinyin ? "" : "hidden"}">Bīngguì lǐ fàngzhe yí bù shǒujī.</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                    <span class="font-extrabold text-amber-800">了 (le) — Muncul / Hilang Tiba-tiba:</span>
+                    <p class="zh font-bold text-slate-900 mt-0.5">店里来了一位客人。</p>
+                    <p class="pinyin-text text-[#0071CE] italic ${showPinyin ? "" : "hidden"}">Diàn lǐ lái le yí wèi kèrén.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Kalimat Tanya & Larangan 在 -->
+            <div class="rounded-2xl bg-white border-2 border-[#0071CE] overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-[#FFC220] px-4 py-2 flex items-center justify-between border-b-2 border-[#0071CE]">
+                <span class="text-xs font-black text-[#0F172A] uppercase tracking-wide">4. Tanya &amp; Larangan 在</span>
+                <span class="text-xs font-extrabold text-[#0071CE]">Hal. 6 &amp; 9</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs">
+                  <span class="font-extrabold text-rose-700">Jangan pakai 在 di tengah:</span>
+                  <p class="zh text-rose-600 mt-0.5">✗ 一把伞冰着在冰箱里 → <span class="text-emerald-700 font-bold">✓ 冰箱里冰着一把伞</span></p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs space-y-1">
+                  <p class="font-extrabold text-[#0071CE]">Kalimat Tanya (+吗 / +什么):</p>
+                  <p class="zh font-bold text-slate-900">• 收银台上躺着一只猫吗？</p>
+                  <p class="zh font-bold text-slate-900">• 收银台上躺着什么？</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1 flex justify-end">
+            <button
+              type="button"
+              onclick="switchTab('all')"
+              class="px-5 py-2.5 rounded-full bg-[#0071CE] hover:bg-[#005AA3] text-white text-xs sm:text-sm font-extrabold border-b-2 border-[#FFC220] transition-all active:scale-95 shadow-sm"
+            >
+              Mulai Kerjakan 18 Soal →
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==========================================
+    // RENDER DAFTAR SOAL
+    // ==========================================
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+
+      if (currentTab === "warmup") {
+        container.innerHTML = renderWarmupHTML();
+        return;
+      }
+
+      const filtered = currentTab === "all"
+        ? questions
+        : questions.filter((q) => q.section === currentTab);
+
+      let html = "";
+
+      filtered.forEach((q) => {
+        if (q.sectionTitle) {
+          html += `
+            <div class="pt-2 pb-1 flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#FFC220] text-[#0F172A] font-black text-[11px] uppercase tracking-wider shadow-sm">
+                Lorong
+              </span>
+              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#0071CE] zh">
+                ${q.sectionTitle}
+              </h2>
+            </div>
+          `;
+        }
+
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+        const options = shuffledOptionsMap[q.id];
+
+        const sentenceHTML = q.promptZh
+          ? `
+            <div class="mt-2.5 mb-3.5 px-3.5 py-2.5 rounded-xl bg-[#EFF6FF] border border-blue-200">
+              <p class="zh text-base sm:text-lg font-black text-[#0F172A] tracking-wide">${q.promptZh}</p>
+              ${
+                q.promptPinyin
+                  ? `<p class="pinyin-text text-xs sm:text-sm text-[#0071CE] font-medium italic mt-0.5 ${showPinyin ? "" : "hidden"}">${q.promptPinyin}</p>`
+                  : ""
+              }
+            </div>
+          `
+          : `<div class="mb-3"></div>`;
+
+        let optionsHTML = `<div class="flex flex-col gap-2.5">`;
+        options.forEach((opt, displayIdx) => {
+          const isThisSelected = answeredIdx === displayIdx;
+          const isThisCorrect = opt.originalIndex === q.correct;
+
+          let btnClass = "";
+          let badgeHTML = "";
+
+          if (!isAnswered) {
+            btnClass = "bg-white hover:bg-blue-50/90 text-slate-800 border-blue-200 hover:border-[#0071CE] shadow-sm cursor-pointer active:scale-[0.99]";
+            badgeHTML = `<span class="w-6 h-6 rounded-full bg-blue-100 text-[#0071CE] font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + displayIdx)}</span>`;
+          } else {
+            if (isThisCorrect) {
+              btnClass = "bg-emerald-600 text-white border-emerald-700 shadow-sm cursor-default";
+              badgeHTML = `<span class="w-6 h-6 rounded-full bg-white text-emerald-700 font-black text-xs flex items-center justify-center shrink-0">✓</span>`;
+            } else if (isThisSelected && !isThisCorrect) {
+              btnClass = "bg-rose-600 text-white border-rose-700 shadow-sm cursor-default";
+              badgeHTML = `<span class="w-6 h-6 rounded-full bg-white text-rose-700 font-black text-xs flex items-center justify-center shrink-0">✗</span>`;
+            } else {
+              btnClass = "bg-slate-100 text-slate-400 border-slate-200 opacity-75 cursor-default";
+              badgeHTML = `<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-400 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + displayIdx)}</span>`;
+            }
+          }
+
+          optionsHTML += `
+            <button
+              type="button"
+              ${isAnswered ? "disabled" : `onclick="handleSelect(${q.id}, ${displayIdx})"`}
+              class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 transition-all duration-150 flex items-center gap-3 ${btnClass}"
+            >
+              ${badgeHTML}
+              <div class="flex-1 min-w-0">
+                <div class="zh text-sm sm:text-base font-bold leading-snug">${opt.zh}</div>
+                <div class="pinyin-text text-xs italic mt-0.5 ${
+                  isAnswered && (isThisCorrect || isThisSelected) ? "text-white/90" : "text-[#0071CE]"
+                } ${showPinyin ? "" : "hidden"}">${opt.py}</div>
+              </div>
+            </button>
+          `;
+        });
+        optionsHTML += `</div>`;
+
+        let explanationHTML = "";
+        if (isAnswered) {
+          const isUserCorrect = options[answeredIdx].originalIndex === q.correct;
+          explanationHTML = `
+            <div class="mt-3.5 p-3 rounded-xl border-l-4 text-xs sm:text-sm animate-fadeIn ${
+              isUserCorrect
+                ? "bg-emerald-50 border-emerald-600 text-emerald-950"
+                : "bg-rose-50 border-rose-600 text-rose-950"
+            }">
+              <span class="font-extrabold ${isUserCorrect ? "text-emerald-700" : "text-rose-700"}">
+                ${isUserCorrect ? "✓ Benar!" : "✗ Kurang tepat."}
+              </span>
+              <span> ${q.explanation}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article id="card-${q.id}" class="rounded-2xl bg-white border border-[#BFDBFE] p-4 sm:p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-3">
+              <!-- Blue Bollard Pillar Number Badge (Walmart Entrance Bollard Style) -->
+              <div class="w-7 h-9 rounded-t-full rounded-b-md bg-[#0071CE] border-b-4 border-[#FFC220] text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                ${q.id}
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                  ${q.prompt}
+                </p>
+                ${sentenceHTML}
+                ${optionsHTML}
+                ${explanationHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // INTERAKSI & SKOR
+    // ==========================================
+    function handleSelect(questionId, displayIdx) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = displayIdx;
+      renderQuiz();
+      updateScoreAndProgress();
+    }
+
+    function updateScoreAndProgress() {
+      const total = questions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      let score = 0;
+
+      questions.forEach((q) => {
+        const chosenIdx = userAnswers[q.id];
+        if (chosenIdx !== undefined) {
+          const chosenOpt = shuffledOptionsMap[q.id][chosenIdx];
+          if (chosenOpt && chosenOpt.originalIndex === q.correct) {
+            score++;
+          }
+        }
+      });
+
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const banner = document.getElementById("completionBanner");
+      if (answeredCount === total) {
+        banner.classList.remove("hidden");
+        document.getElementById("completionTitle").textContent = `Skor Akhir Kamu: ${score} / ${total}`;
+        const msgEl = document.getElementById("completionMessage");
+        if (score === 18) {
+          msgEl.textContent = "Sempurna (100%)! Kamu sudah menguasai seluruh 18 soal 存现句 bersama 莲雾 dan 牛油果!";
+        } else if (score >= 14) {
+          msgEl.textContent = "Hebat! Pemahaman tata bahasa 存现句 kamu sudah sangat baik. Cek kembali penjelasan pada soal yang terlewat.";
+        } else {
+          msgEl.textContent = "Tetap semangat! Buka tab '热身 · Rumus' untuk meninjau ulang aturan dasar, lalu klik 'Ulangi' untuk mencoba lagi.";
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function switchTab(tabKey) {
+      currentTab = tabKey;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isTarget = btn.getAttribute("data-tab") === tabKey;
+        if (isTarget) {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-[#0071CE] text-white shadow-sm border border-[#005AA3]";
+        } else {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-50 text-[#0071CE] hover:bg-blue-100 border border-blue-200";
+        }
+      });
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function togglePinyin() {
+      showPinyin = !showPinyin;
+      const label = document.getElementById("pinyinLabel");
+      const dot = document.getElementById("pinyinDot");
+      const btn = document.getElementById("pinyinToggleBtn");
+
+      label.textContent = showPinyin ? "Pinyin: ON" : "Pinyin: OFF";
+      btn.setAttribute("aria-pressed", String(showPinyin));
+
+      if (showPinyin) {
+        dot.className = "w-2 h-2 rounded-full bg-[#0071CE]";
+        btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all bg-[#FFC220] text-[#0F172A] hover:bg-[#FFD147] shadow-sm active:scale-95";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all bg-white/20 text-white hover:bg-white/30 border border-white/40 active:scale-95";
+      }
+
+      document.querySelectorAll(".pinyin-text").forEach((el) => {
+        el.classList.toggle("hidden", !showPinyin);
+      });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      initShuffledOptions();
+      updateScoreAndProgress();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Boot
+    initShuffledOptions();
+    renderQuiz();
+    updateScoreAndProgress();
+  </script>
+</body>
+</html>
